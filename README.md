@@ -3,6 +3,8 @@ This package repository corresponds to our review paper titled "Erythrocyte meta
 The package contains functions to model and simulate hemoglobin oxygen saturation, total blood oxygen capacity, and blood transit time in capillaries, based on mathematical models in the literature. 
 A function to plot the hemoglobin oxygen dissociated curve was also created with additional features for customization. For more information on the physiology and metabolism of the erythrocyte please refer to the manuals and references.
 
+> **Python companion package**: A vectorized Python implementation with dual Matplotlib/Plotly plotting and an interactive Streamlit explorer is available at [`PanosChatzi/rbc-oxy`](https://github.com/PanosChatzi/rbc-oxy).
+
 ## Features
 
 - **Oxygen Dissociation Modeling**: Functions to calculate hemoglobin oxygen saturation based on Hill's model and Dash and colleagues. The model by Dash et al controls for allosteric factors such as pH, temperature, 2,3-bisphosphoglycerate and partial pressure of carbon dioxide.
