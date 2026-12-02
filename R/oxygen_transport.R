@@ -10,15 +10,15 @@ compute_oxygen_capacity <- function(bind = 1.39,     # Binding capacity can vary
   return(oxygen)
 }
 
-# Define function based on the equation from Deranged Physiology.
+# Define function based on the equation from Deranged Physiology (returns mL O2 / L).
 compute_oxygen_capacity_2 <- function(bind = 1.36,     # Binding capacity can vary between 1.30, 1.34 and 1.39.
-                                      hb = 150,        # Hemoglobin concentration in grams per dL.
+                                      hb = 150,        # Hemoglobin concentration in g/L.
                                       sat = 0.972,     # Oxygen saturation.
                                       po2 = 100) {     # Partial pressure of oxygen in arterial blood.
 
   oxygen <- (bind * hb * sat) + (0.03 * po2)
 
-  return(oxygen)
+  return(oxygen) # mL O2 / L blood
 }
 
 # Based on the oxygen equation in Table 1 in Dash et al, 2016.
@@ -51,11 +51,12 @@ compute_oxygen_dash <- function(po2 = 100,               # Partial pressure of o
   return(converted.o2)
 }
 
-# Oxygen delivery capacity in blood.
-compute_oxygen_delivery <- function(co = 5,       # Cardiac out in L/min.
-                                    total.oxygen) {
+# Oxygen delivery (DO2) in blood (returns mL O2 / min).
+compute_oxygen_delivery <- function(co = 5,            # Cardiac output in L/min.
+                                    total.oxygen) {    # Total oxygen content in mL O2 / dL blood (mL O2 / 100 mL blood).
 
-  do2 <- co * total.oxygen
+  # Multiply by 10 dL/L to convert L/min * mL O2/dL to mL O2/min.
+  do2 <- co * total.oxygen * 10
 
   return(do2)
 }

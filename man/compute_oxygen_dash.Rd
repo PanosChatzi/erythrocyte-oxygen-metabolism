@@ -25,7 +25,7 @@ compute_oxygen_dash()
 (PMID: 26298270). Data used in the example can be found in Table 1 of Dash et al. 2016.
 }
 \value{
-A numeric value representing the total oxygen concentration in whole blood in M (mol/L).
+A numeric value representing the total oxygen concentration in whole blood in mL O2 / 100 mL blood (mL O2 / dL).
 }
 \examples{
 compute_oxygen_dash(
